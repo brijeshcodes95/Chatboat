@@ -23,3 +23,4 @@ obj/Debug/net8.0/staticwebassets.development.json
 obj/Debug/net8.0/staticwebassets.pack.json
 obj/project.assets.json
 obj/project.nuget.cache
+*.dll

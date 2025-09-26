@@ -20,7 +20,7 @@
 
 <body>
     @*<div class="navbar navbar-inverse navbar-fixed-top">*@
-    <div class="">
+    <div class="container">
         @*<div class="navbar-header">
                 <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
                     <span class="sr-only">Toggle navigation</span>
@@ -39,13 +39,199 @@
             </div>*@
     </div>
     @*</div>*@
-    <div class="">
+    <div class="container">
         @RenderBody()
         @*<hr />*@
         @*<footer>
             <p>&copy; 2025 - TestChat</p>
         </footer>*@
     </div>
+
+    <!-- Floating Agent Help Button -->
+    <button id="agentHelpBtn" title="What can the agent do?" class="agent-bot-fab">
+        <span class="agent-bot-icon">🤖</span>
+    </button>
+
+    <!-- Agent Capabilities Modal -->
+    <div id="agentHelpModal" class="agent-chatbot-popup">
+        <div class="agent-chatbot-window">
+            <div class="agent-chatbot-header">
+                <span class="agent-bot-icon-lg">🤖</span>
+                <span class="agent-chatbot-title">Agent Assistant</span>
+            </div>
+            <div class="agent-chatbot-body">
+                <div class="agent-chatbot-bubble agent-chatbot-bubble-in">
+                    <b>Hi! I can help you with:</b>
+                    <ul>
+                        <li>📄 Extract and process text from <b>PDF, DOCX, TXT</b> files</li>
+                        <li>�️ Analyze and answer questions about <b>images</b> (vision model)</li>
+                        <li>📝 Summarize, analyze, and answer questions about uploaded files</li>
+                        <li>💡 Query the <b>knowledge base</b> for instant answers</li>
+                        <li>🎫 Automatically create <b>Redmine support tickets</b> if your question can't be answered</li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .agent-bot-fab {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            z-index: 1000;
+            background: #fff;
+            color: #222;
+            border: 2px solid #e3e3e3;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 16px rgba(79, 140, 255, 0.10);
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+        }
+
+        .agent-bot-fab:hover {
+            background: #f8fafc;
+            box-shadow: 0 8px 24px rgba(79, 140, 255, 0.18);
+            transform: scale(1.08);
+        }
+
+        .agent-bot-icon {
+            font-size: 28px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .agent-chatbot-popup {
+            display: none;
+            position: fixed;
+            left: 20px;
+            bottom: 90px;
+            z-index: 2000;
+            width: 450px;
+            max-width: 95vw;
+            min-width: 60px;
+        }
+
+        .agent-chatbot-window {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1.5px solid #e3e3e3;
+            overflow: hidden;
+            animation: agent-chatbot-in 0.25s cubic-bezier(.68, -0.55, .27, 1.55);
+            display: flex;
+            flex-direction: column;
+            max-height: 500px;
+        }
+
+        @@keyframes agent-chatbot-in {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .agent-chatbot-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e3e3e3;
+            padding: 10px 16px;
+            position: relative;
+        }
+
+        .agent-bot-icon-lg {
+            font-size: 28px;
+            background: #fff;
+            border-radius: 50%;
+            padding: 6px;
+            color: #4f8cff;
+            box-shadow: 0 2px 8px rgba(79, 140, 255, 0.08);
+        }
+
+        .agent-chatbot-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #3a4a6b;
+        }
+
+        .agent-chatbot-body {
+            padding: 18px 18px 12px 18px;
+            background: none;
+            overflow-y: auto;
+        }
+
+        .agent-chatbot-bubble {
+            background: #f8fafc;
+            border-radius: 16px 16px 16px 0;
+            box-shadow: 0 2px 8px #4f8cff11;
+            padding: 14px 18px 10px 18px;
+            margin-bottom: 8px;
+            font-size: 15px;
+            color: #3a4a6b;
+        }
+
+        .agent-chatbot-bubble-in ul {
+            margin: 8px 0 0 0;
+            padding-left: 18px;
+        }
+
+        .agent-chatbot-bubble-in li {
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+    </style>
+
+    <script>
+        $(function () {
+            var $modal = $('#agentHelpModal');
+            var $icon = $('.agent-bot-icon');
+            var openEmoji = '✖️'; // X when open
+            var closedEmoji = '🤖'; // Robot when closed
+            var isOpen = false;
+            $('#agentHelpBtn').on('click', function () {
+                if (!isOpen) {
+                    $modal.fadeIn(150);
+                    $icon.text(openEmoji);
+                    isOpen = true;
+                } else {
+                    $modal.fadeOut(150);
+                    $icon.text(closedEmoji);
+                    isOpen = false;
+                }
+            });
+            // Prevent click inside window from closing
+            $('.agent-chatbot-window').on('click', function (e) {
+                e.stopPropagation();
+            });
+            // Click outside closes
+            $modal.on('click', function (e) {
+                if (e.target === this) {
+                    $modal.fadeOut(150);
+                    $icon.text(closedEmoji);
+                    isOpen = false;
+                }
+            });
+            // Set icon initially
+            $icon.text(closedEmoji);
+        });
+    </script>
 
     <environment names="Development">
         <script src="~/lib/jquery/dist/jquery.js"></script>

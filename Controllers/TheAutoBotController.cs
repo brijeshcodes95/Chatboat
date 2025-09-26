@@ -64,18 +64,19 @@ namespace BedrockMvcApp.Controllers
 
                     // Append current user message to chat history
                     chatHistory += $"User: {message}\n";
-                        response = await _theAutoBotService.QueryKnowledgeBaseAsync(chatHistory, repeatCount,"anthropic.claude-3-sonnet-20240229-v1:0");
+                    response = await _theAutoBotService.AskAgentAsync(chatHistory, repeatCount);
+
                     // Append bot response to chat history
                     chatHistory += $"Bot: {response}\n";
                     // Save updated chat history to session
                     HttpContext.Session.SetString("ChatHistory", chatHistory);
-            }
+                }
 
-            return Json(new ChatMessage
-            {
-                UserMessage = message,
-                BotResponse = response
-            });
+                return Json(new ChatMessage
+                {
+                    UserMessage = message,
+                    BotResponse = response
+                });
             }
             catch (Exception ex)
             {

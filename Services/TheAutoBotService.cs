@@ -116,7 +116,7 @@ public class TheAutoBotService
             var resultsArray = modelObj["results"] as Newtonsoft.Json.Linq.JArray;
             if (resultsArray == null || resultsArray.Count == 0)
                 return "No response from Titan.";
-            var outputText = resultsArray[0]? ["outputText"];
+            var outputText = resultsArray[0]?["outputText"];
             return outputText != null ? outputText.ToString() : "No response from Titan.";
         }
         catch (Exception ex)
@@ -174,7 +174,7 @@ public class TheAutoBotService
             var contentArray = modelObj["content"] as Newtonsoft.Json.Linq.JArray;
             if (contentArray == null || contentArray.Count == 0)
                 return "No response from vision model.";
-            var text = contentArray[0]? ["text"];
+            var text = contentArray[0]?["text"];
             return text != null ? text.ToString() : "No response from vision model.";
         }
         catch (Exception ex)
@@ -228,6 +228,68 @@ public class TheAutoBotService
             int userId = 796;    // Static UserId of Brijesh
             string subject = $"Support needed for chatbot query";
             var ticketResult = await redmineService.CreateSupportTicketAsync(subject, chatHistory, projectId, userId);
+            if (ticketResult != null && ticketResult.Success)
+            {
+                return $"Sorry unable to answer. A support ticket has been created. Ticket No: {ticketResult.TicketId}";
+            }
+            else
+            {
+                return "Your question could not be answered, and there was an error creating a support ticket. Please contact administration at support@dyadtech.com.";
+            }
+        }
+        else
+        {
+            return "Your question could not be answered. Please try rephrasing your question or contact support at support@dyadtech.com.";
+        }
+    }
+
+    public async Task<string> AskAgentAsync(string prompt, int repeatCount)
+    {
+        var request = new InvokeAgentRequest
+        {
+            AgentId = "IS058U9ZRS",   // your AgentId
+            AgentAliasId = "VGUXDL30SS", // your AliasId
+            SessionId = Guid.NewGuid().ToString(),
+            InputText = prompt
+        };
+
+        var response = await _agentClient.InvokeAgentAsync(request);
+
+        var sb = new StringBuilder();
+
+        await foreach (var payload in response.Completion) // IAsyncEnumerable<PayloadPart>
+        {
+            if (payload is Amazon.BedrockAgentRuntime.Model.PayloadPart part && part.Bytes != null)
+            {
+                string chunk = Encoding.UTF8.GetString(part.Bytes.ToArray());
+
+                // 🔹 Just append the raw text
+                if (!string.IsNullOrWhiteSpace(chunk))
+                {
+                    sb.Append(chunk);
+                }
+            }
+        }
+
+        string finalResponse = sb.ToString();
+
+        if (!string.IsNullOrWhiteSpace(finalResponse))
+        {
+            return finalResponse;
+        }
+        else if (repeatCount > 3)
+        {
+            // Create support ticket in Redmine only if repeatCount > 3
+            var redmineUrl = "http://tfsserver:81/redmines";
+            var apiKey = "78a07ed968ec0378556957dd75d3d5274f43d4f0";
+            var redmineService = new RedmineSupportService(redmineUrl, apiKey);
+
+            int projectId = 321; // Static project ID OF ALIS
+            int userId = 796;    // Static UserId of Brijesh
+            string subject = $"Support needed for chatbot query";
+
+            var ticketResult = await redmineService.CreateSupportTicketAsync(subject, prompt, projectId, userId);
+
             if (ticketResult != null && ticketResult.Success)
             {
                 return $"Sorry unable to answer. A support ticket has been created. Ticket No: {ticketResult.TicketId}";

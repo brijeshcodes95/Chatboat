@@ -109,8 +109,15 @@ public class TheAutoBotService
         var responseBody = await reader.ReadToEndAsync();
         try
         {
-            dynamic modelResult = JsonConvert.DeserializeObject(responseBody);
-            return modelResult?.results?[0]?.outputText ?? "No response from Titan.";
+            if (string.IsNullOrWhiteSpace(responseBody))
+                return "No response from Titan.";
+            dynamic? modelResult = JsonConvert.DeserializeObject(responseBody);
+            var modelObj = Newtonsoft.Json.Linq.JObject.Parse(responseBody);
+            var resultsArray = modelObj["results"] as Newtonsoft.Json.Linq.JArray;
+            if (resultsArray == null || resultsArray.Count == 0)
+                return "No response from Titan.";
+            var outputText = resultsArray[0]? ["outputText"];
+            return outputText != null ? outputText.ToString() : "No response from Titan.";
         }
         catch (Exception ex)
         {
@@ -160,8 +167,15 @@ public class TheAutoBotService
         var responseBody = await reader.ReadToEndAsync();
         try
         {
-            dynamic modelResult = JsonConvert.DeserializeObject(responseBody);
-            return modelResult?.content?[0]?.text ?? "No response from vision model.";
+            if (string.IsNullOrWhiteSpace(responseBody))
+                return "No response from vision model.";
+            dynamic? modelResult = JsonConvert.DeserializeObject(responseBody);
+            var modelObj = Newtonsoft.Json.Linq.JObject.Parse(responseBody);
+            var contentArray = modelObj["content"] as Newtonsoft.Json.Linq.JArray;
+            if (contentArray == null || contentArray.Count == 0)
+                return "No response from vision model.";
+            var text = contentArray[0]? ["text"];
+            return text != null ? text.ToString() : "No response from vision model.";
         }
         catch (Exception ex)
         {
@@ -197,12 +211,12 @@ public class TheAutoBotService
 
         var response = await _agentClient.RetrieveAndGenerateAsync(request);
 
-        bool hasReferences = response.Citations != null &&
-                             response.Citations.Any(c => c.RetrievedReferences?.Count > 0);
+        bool hasReferences = response?.Citations != null &&
+                             response.Citations.Any(c => c?.RetrievedReferences != null && c.RetrievedReferences.Count > 0);
 
         if (hasReferences)
         {
-            return response.Output?.Text ?? "No answer from KB.";
+            return response?.Output?.Text ?? "No answer from KB.";
         }
         else if (repeatCount > 3)
         {
@@ -214,9 +228,9 @@ public class TheAutoBotService
             int userId = 796;    // Static UserId of Brijesh
             string subject = $"Support needed for chatbot query";
             var ticketResult = await redmineService.CreateSupportTicketAsync(subject, chatHistory, projectId, userId);
-            if (ticketResult.Success)
+            if (ticketResult != null && ticketResult.Success)
             {
-                return $"Sorry unable to answer. A support ticket has been created. Ticket No: {ticketResult.TicketId}";//, Description: {ticketResult.Description}";
+                return $"Sorry unable to answer. A support ticket has been created. Ticket No: {ticketResult.TicketId}";
             }
             else
             {
@@ -226,6 +240,6 @@ public class TheAutoBotService
         else
         {
             return "Your question could not be answered. Please try rephrasing your question or contact support at support@dyadtech.com.";
-        } 
+        }
     }
 }

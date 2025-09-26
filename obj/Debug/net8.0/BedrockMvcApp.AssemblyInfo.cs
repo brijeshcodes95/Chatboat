@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BedrockMvcApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+61a17dd71867bcdca7cee2210b34d1298449088a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+48668f0891ae553c0cdacced7523d2bdf3f2ceef")]
 [assembly: System.Reflection.AssemblyProductAttribute("BedrockMvcApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BedrockMvcApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

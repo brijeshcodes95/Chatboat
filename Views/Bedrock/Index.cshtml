@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "AWS Bedrock Demo";
+}
+
+<h2>Ask Bedrock</h2>
+
+<form method="post">
+    <label>Enter Prompt:</label><br />
+    <textarea name="userPrompt" rows="4" cols="50"></textarea><br />
+    <button type="submit">Submit</button>
+</form>
+
+@if (ViewBag.Response != null)
+{
+    <h3>Response:</h3>
+    <p>@ViewBag.Response</p>
+}

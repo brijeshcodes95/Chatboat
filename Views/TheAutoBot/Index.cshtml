@@ -1,0 +1,624 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+    /* Chat toggle button */
+    #chatToggleBtn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #0F315C;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        color: white;
+        font-size: 28px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    #chatToggleBtn:hover {
+        background-color: #71C450;
+        transform: scale(1.05);
+    }
+
+    /* Smooth open/close animation */
+    #chatContainer {
+        position: fixed;
+        bottom: 90px;
+        right: 20px;
+        width: 450px;
+        max-height: 500px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        display: flex;
+        flex-direction: column;
+        font-family: Arial, sans-serif;
+        z-index: 999;
+        opacity: 0;
+        transform: translateY(20px);
+        pointer-events: none;
+        transition: all 0.4s ease-in-out;
+    }
+
+    #chatContainer.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: all;
+    }
+
+    #chatHeader {
+        background-color: #0F315C;
+        color: white;
+        padding: 12px;
+        font-weight: bold;
+        text-align: center;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+        font-size: 16px;
+    }
+
+    #requestTypeContainer {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ddd;
+        background: #f7f7f7;
+    }
+
+    .requestTypeBtn {
+        padding: 6px 14px;
+        border-radius: 20px;
+        border: 1px solid #0F315C;
+        background: white;
+        color: #0F315C;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .requestTypeBtn:hover {
+        transform: scale(1.05);
+        background-color: #e6f3ff;
+    }
+
+    .requestTypeBtn.selected {
+        background-color: #0F315C;
+        color: white;
+        box-shadow: 0 0 5px #0F315Caa;
+    }
+
+    #chatWindow {
+        padding: 10px;
+        height: 270px;
+        overflow-y: auto;
+        border-bottom: 1px solid #ddd;
+        background: #fafafa;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .message {
+        max-width: 80%;
+        margin: 10px 10px 10px 0;
+        padding: 10px 14px;
+        border-radius: 15px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        clear: both;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+        animation: fadeIn 0.4s ease;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .message.user {
+        background-color: #0F315C;
+        color: white;
+        float: right;
+        border-bottom-right-radius: 0;
+        text-align: right;
+    }
+
+    .message.bot {
+        background-color: #e4e6eb;
+        color: #222;
+        float: left;
+        border-bottom-left-radius: 0;
+        text-align: left;
+    }
+
+    #chatInputArea {
+        display: flex;
+        padding: 10px;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+        background: white;
+    }
+
+    #userInput {
+        flex-grow: 1;
+        padding: 8px 12px;
+        font-size: 16px;
+        border-radius: 20px;
+        border: 1px solid #ccc;
+        outline: none;
+        max-width: 382px;
+    }
+
+    #sendBtn,
+    #micBtn,
+    #attachBtn {
+        background-color: #0F315C;
+        border: none;
+        color: white;
+        padding: 0 16px;
+        margin-left: 8px;
+        font-size: 18px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #sendBtn:hover,
+    #micBtn:hover,
+    #attachBtn:hover {
+        background-color: #71C450;
+        transform: scale(1.1);
+    }
+
+    #micBtn.recording {
+        background-color: #d9534f;
+    }
+
+    .message.bot.typing {
+        font-style: italic;
+        color: #888;
+    }
+
+    #chatEmptyPlaceholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: #0F315C;
+        font-size: 18px;
+        font-weight: 600;
+        opacity: 0.7;
+        user-select: none;
+        pointer-events: none;
+    }
+
+    #chatEmptyPlaceholder i {
+        margin-bottom: 10px;
+        animation: fa-spin 2s linear infinite;
+    }
+
+    /* Neon glowing spin */
+    @@keyframes neonSpin {
+        0% {
+            text-shadow:
+                0 0 4px #71C450,
+                0 0 10px #71C450,
+                0 0 20px #71C450,
+                0 0 30px #71C450;
+            transform: rotate(0deg) scale(1);
+        }
+
+        50% {
+            text-shadow:
+                0 0 10px #a8e063,
+                0 0 20px #a8e063,
+                0 0 30px #a8e063,
+                0 0 40px #a8e063;
+            transform: rotate(180deg) scale(1.1);
+        }
+
+        100% {
+            text-shadow:
+                0 0 4px #71C450,
+                0 0 10px #71C450,
+                0 0 20px #71C450,
+                0 0 30px #71C450;
+            transform: rotate(360deg) scale(1);
+        }
+    }
+
+    .neon-spin {
+        animation: neonSpin 3s linear infinite;
+        color: #71C450;
+    }
+</style>
+
+
+<div class="container">
+    <img src="~/images/Banner1123.jpeg" style="height:50%; width:50%" />
+    <!-- Chat toggle button -->
+    <button id="chatToggleBtn" title="Chat">💬</button>
+
+    <!-- Chat popup container -->
+    <div id="chatContainer">
+        <div id="chatHeader">THE AUTOBOTS</div>
+
+        <!-- Request Type Selector -->
+        @* <div id="requestTypeContainer">
+            <div class="requestTypeBtn selected" data-value="jsonApi">Json API</div>
+            <div class="requestTypeBtn" data-value="jsonRequest">Json Request</div>
+            <div class="requestTypeBtn" data-value="xmlRequest">XML Request</div>
+        </div> *@
+
+        <div id="chatWindow">
+            <div id="chatEmptyPlaceholder"
+                style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #0F315C; font-size: 18px; font-weight: 600; opacity: 0.8; user-select: none; pointer-events: none;">
+                <i class="fas fa-robot fa-4x neon-spin" style="margin-bottom: 15px;"></i>
+                <div>How can I help you today?</div>
+            </div>
+        </div>
+
+        <div id="chatInputArea">
+            <input type="text" id="userInput" placeholder="Type your message..." autocomplete="off" />
+            <button id="micBtn"><i class="fas fa-microphone"></i></button>
+            <button id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+            <button id="attachBtn" title="Upload JSON">
+                <i class="fas fa-paperclip"></i>
+            </button>
+
+            <input type="file" id="fileUpload" name="uploadedFile" accept=".json,.pdf,.docx,.xlsx,.txt,.png,.jpg,.jpeg"
+                style="display: none;" />
+        </div>
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+
+    let isTyping = false;
+    let stopTyping = false;
+    let selectedFile = null;   // ✅ Declare globally so both change & send can use it
+
+    // Add stop button to UI (once, when page loads)
+    $(document).ready(function () {
+        const stopBtn = $('<button>')
+            .attr('id', 'stopBtn')
+            .text('Stop')
+            .css({
+                'margin-left': '10px',
+                'padding': '6px 12px',
+                'background-color': '#d9534f',
+                'color': '#fff',
+                'border': 'none',
+                'border-radius': '4px',
+                'cursor': 'pointer',
+                'display': 'none'
+            });
+
+        $('#sendBtn').after(stopBtn);
+
+        // Stop typing on button click
+        $('#stopBtn').click(function () {
+            stopTyping = true;
+            $('#stopBtn').hide();
+        });
+    });
+
+    $(function () {
+
+        checkEmptyChat();
+
+        // Toggle chat popup
+        $('#chatToggleBtn').click(function () {
+            $('#chatContainer').toggleClass('open');
+
+            if ($('#chatContainer').hasClass('open')) {
+                setTimeout(() => {
+                    $('#userInput').focus();
+                }, 400); // focus after animation
+            }
+        });
+
+        // Handle request type selection
+        let selectedRequestType = 'jsonApi'; // default
+        $('#requestTypeContainer').on('click', '.requestTypeBtn', function () {
+            $('.requestTypeBtn').removeClass('selected');
+            $(this).addClass('selected');
+            selectedRequestType = $(this).data('value');
+            $('#userInput').focus();
+        });
+
+        function appendMessage(sender, text, requestType = '') {
+            // Hide the placeholder immediately
+            $('#chatEmptyPlaceholder').hide();
+
+            let msgDiv = $('<div>').addClass('message').addClass(sender === 'user' ? 'user' : 'bot');
+
+            let label = sender === 'user' ? 'You' : 'AutoBot';
+            let labelSpan = $('<span>').addClass('message-label').text(label + ':');
+            msgDiv.append(labelSpan);
+
+            let contentSpan = $('<span>');
+            msgDiv.append(contentSpan);
+            $('#chatWindow').append(msgDiv);
+            $('#chatWindow').scrollTop($('#chatWindow')[0].scrollHeight);
+
+            if (sender === 'user') {
+                if (requestType) {
+                    contentSpan.append($('<em>').text(`[${requestType}] `));
+                }
+                contentSpan.append(document.createTextNode(text));
+                return;
+            }
+
+            // BOT message handling
+            $('#sendBtn').prop('disabled', true).css('opacity', '0.5');
+            $('#stopBtn').show(); // Show stop button
+            isTyping = true;
+            stopTyping = false;
+
+            if (text.startsWith("download:")) {
+                let fileUrl = text.substring("download:".length);
+
+                let downloadLink = $('<a>')
+                    .attr('href', fileUrl)
+                    .attr('download', '')
+                    .css({
+                        display: 'inline-flex',
+                        'align-items': 'center',
+                        'text-decoration': 'none',
+                        'color': '#0F315C',
+                        'font-weight': 'bold',
+                        'cursor': 'pointer',
+                        'margin-top': '5px'
+                    })
+                    .html('<i class="fas fa-file-download" style="margin-right: 8px;"></i>Download Sample JSON');
+
+                contentSpan.append(downloadLink);
+
+                $('#sendBtn').prop('disabled', false).css('opacity', '1');
+                $('#stopBtn').hide();
+                isTyping = false;
+                return;
+            }
+
+            let index = 0;
+
+            function typeNextChar() {
+                if (stopTyping) {
+                    // User clicked Stop
+                    $('#sendBtn').prop('disabled', false).css('opacity', '1');
+                    $('#stopBtn').hide();
+                    isTyping = false;
+                    return;
+                }
+
+                if (index < text.length) {
+                    contentSpan.append(document.createTextNode(text.charAt(index)));
+                    index++;
+                    $('#chatWindow').scrollTop($('#chatWindow')[0].scrollHeight);
+                    setTimeout(typeNextChar, 20);
+                } else {
+                    $('#sendBtn').prop('disabled', false).css('opacity', '1');
+                    $('#stopBtn').hide();
+                    isTyping = false;
+                }
+            }
+
+            typeNextChar();
+        }
+
+        // Send message on button click
+        $('#sendBtn').click(function () {
+            const message = $('#userInput').val().trim();
+            if (!message && !selectedFile) return;
+
+            appendMessage('user', message || (selectedFile ? `Uploaded file: ${selectedFile.name}` : ''));
+
+            showTypingPlaceholder();
+            toggleInputArea(true);
+
+            const formData = new FormData();
+            formData.append('message', message);
+            formData.append('requestType', 'jsonApi'); // or whatever type you need
+            if (selectedFile) {
+                formData.append('uploadedFile', selectedFile); // ✅ Correctly append file
+            }
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("SendMessage", "TheAutoBot")',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (data) {
+                    $('#typingPlaceholder').remove();
+                    appendMessage('AutoBot', data.botResponse);
+                    toggleInputArea(false);
+                },
+                error: function () {
+                    $('#typingPlaceholder').remove();
+                    appendMessage('AutoBot', 'Sorry, an error occurred.');
+                    toggleInputArea(false);
+                }
+            });
+
+            $('#userInput').val('');
+            $('#userInput').focus();
+            selectedFile = null;
+            $('#fileUpload').val('');
+
+        });
+
+        // Optional: send message on enter key press
+        $('#userInput').keypress(function (e) {
+            if (e.which === 13) {
+                $('#sendBtn').click();
+                e.preventDefault();
+            }
+        });
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (SpeechRecognition) {
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            let recognizing = false;
+            let silenceTimer;
+
+            function submitMessage() {
+                clearTimeout(silenceTimer);
+
+                let message = $('#userInput').val().trim();
+                if (message) {
+                    $('#sendBtn').click();  // trigger send
+                }
+            }
+
+            $('#micBtn').click(function () {
+                if (recognizing) {
+                    recognition.stop();
+                    return;
+                }
+                recognition.start();
+            });
+
+            recognition.onstart = function () {
+                recognizing = true;
+                $('#micBtn').addClass('recording');
+                $('#userInput').attr('placeholder', 'Listening...');
+            };
+
+            recognition.onend = function () {
+                recognizing = false;
+                $('#micBtn').removeClass('recording');
+                $('#userInput').attr('placeholder', 'Type your message...');
+
+                // If input has text but was not auto-submitted yet, submit after 5s
+                silenceTimer = setTimeout(() => {
+                    submitMessage();
+                }, 3000);
+            };
+
+            recognition.onresult = function (event) {
+                clearTimeout(silenceTimer);
+
+                const transcript = event.results[0][0].transcript;
+                $('#userInput').val(transcript);
+                $('#userInput').focus();
+
+                // Reset 5 seconds silence timer on each result
+                silenceTimer = setTimeout(() => {
+                    submitMessage();
+                }, 3000);
+            };
+
+            recognition.onerror = function (event) {
+                recognizing = false;
+                $('#micBtn').removeClass('recording');
+                $('#userInput').attr('placeholder', 'Type your message...');
+                clearTimeout(silenceTimer);
+
+                if (event.error === "not-allowed" || event.error === "permission-denied") {
+                    alert("⚠️ Please allow microphone access to use voice input.");
+                } else {
+                    alert("Speech recognition error: " + event.error);
+                }
+            };
+
+        } else {
+            $('#micBtn').hide();
+            console.warn('Speech recognition not supported in this browser.');
+        }
+
+        // Ask for microphone permission as soon as chat opens
+        async function requestMicPermission() {
+            try {
+                await navigator.mediaDevices.getUserMedia({ audio: true });
+                console.log("🎤 Microphone access granted");
+            } catch (err) {
+                console.warn("❌ Microphone access denied:", err);
+            }
+        }
+
+        let uploadedFileContent = null;
+        let uploadedFileName = null;
+
+        // File input button click
+        $('#attachBtn').click(function () {
+            $('#fileUpload').click();
+        });
+
+        // File change handler
+        $('#fileUpload').on('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            selectedFile = file;  // ✅ Save globally
+            appendMessage('user', `File selected: ${file.name}`);
+        });
+
+        function showTypingPlaceholder() {
+            const placeholder = $('<div>')
+                .addClass('message bot typing')
+                .attr('id', 'typingPlaceholder')
+                .html('<span><i class="fas fa-spinner fa-spin"></i> AutoBot is thinking...</span>');
+
+            $('#chatWindow').append(placeholder);
+            $('#chatWindow').scrollTop($('#chatWindow')[0].scrollHeight);
+        }
+
+        function toggleInputArea(disabled) {
+            $('#userInput').prop('disabled', disabled);
+            $('#sendBtn').prop('disabled', disabled);
+            $('#micBtn').prop('disabled', disabled);
+            $('#attachBtn').prop('disabled', disabled);
+
+            if (disabled) {
+                $('#chatInputArea').css('opacity', '0.6');
+                $('#chatInputArea').css('pointer-events', 'none');
+            } else {
+                $('#chatInputArea').css('opacity', '1');
+                $('#chatInputArea').css('pointer-events', 'all');
+                $('#userInput').focus();
+            }
+        }
+
+        function checkEmptyChat() {
+            // If no user or bot messages exist, show placeholder
+            const messagesExist = $('#chatWindow').children('.message').length > 0;
+            if (messagesExist) {
+                $('#chatEmptyPlaceholder').hide();
+            } else {
+                $('#chatEmptyPlaceholder').show();
+            }
+        }
+    });
+</script>

@@ -1,0 +1,159 @@
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\appsettings.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\BedrockMvcApp.staticwebassets.runtime.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\BedrockMvcApp.exe
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\BedrockMvcApp.deps.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\BedrockMvcApp.runtimeconfig.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\BedrockMvcApp.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\BedrockMvcApp.pdb
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\AWSSDK.BedrockRuntime.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\AWSSDK.Core.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Newtonsoft.Json.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.csproj.AssemblyReference.cache
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.AssemblyInfoInputs.cache
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.AssemblyInfo.cs
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.csproj.CoreCompileInputs.cache
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.RazorAssemblyInfo.cache
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.RazorAssemblyInfo.cs
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets\msbuild.BedrockMvcApp.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets\msbuild.build.BedrockMvcApp.props
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.BedrockMvcApp.props
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.BedrockMvcApp.props
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets.pack.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\scopedcss\bundle\BedrockMvcApp.styles.css
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\scopedcss\projectbundle\BedrockMvcApp.bundle.scp.css
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockM.E6E2C433.Up2Date
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\refint\BedrockMvcApp.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.pdb
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.genruntimeconfig.cache
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\ref\BedrockMvcApp.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\AWSSDK.SecurityToken.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\API Document.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\bind cs.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\cancellation.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\cs quote bind invoice.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\endorsement.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\new business cs.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\new business.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\submission cs.json
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\DocumentFormat.OpenXml.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\DocumentFormat.OpenXml.Framework.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\System.IO.Packaging.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\UglyToad.PdfPig.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\UglyToad.PdfPig.Core.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\UglyToad.PdfPig.Fonts.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\UglyToad.PdfPig.Tokenization.dll
+C:\Users\dk.sarikhada\Documents\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\UglyToad.PdfPig.Tokens.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\appsettings.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\API Document.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\bind cs.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\cancellation.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\cs quote bind invoice.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\endorsement.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\new business cs.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\new business.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Data\Json\submission cs.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\BedrockMvcApp.staticwebassets.runtime.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\BedrockMvcApp.exe
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\BedrockMvcApp.deps.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\BedrockMvcApp.runtimeconfig.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\BedrockMvcApp.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\BedrockMvcApp.pdb
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\AWSSDK.BedrockRuntime.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\AWSSDK.Core.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\AWSSDK.SecurityToken.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\DocumentFormat.OpenXml.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\DocumentFormat.OpenXml.Framework.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\Newtonsoft.Json.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\System.IO.Packaging.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\UglyToad.PdfPig.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\UglyToad.PdfPig.Core.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\UglyToad.PdfPig.Fonts.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\UglyToad.PdfPig.Tokenization.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\UglyToad.PdfPig.Tokens.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.csproj.AssemblyReference.cache
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.AssemblyInfoInputs.cache
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.AssemblyInfo.cs
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.csproj.CoreCompileInputs.cache
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.RazorAssemblyInfo.cache
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.RazorAssemblyInfo.cs
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets\msbuild.BedrockMvcApp.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets\msbuild.build.BedrockMvcApp.props
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.BedrockMvcApp.props
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.BedrockMvcApp.props
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\staticwebassets.pack.json
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\scopedcss\bundle\BedrockMvcApp.styles.css
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\scopedcss\projectbundle\BedrockMvcApp.bundle.scp.css
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockM.E6E2C433.Up2Date
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\refint\BedrockMvcApp.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.pdb
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\BedrockMvcApp.genruntimeconfig.cache
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\obj\Debug\net8.0\ref\BedrockMvcApp.dll
+C:\Users\dk.sarikhada\Documents\Visual Studio 2015\Projects\The Autobots\TheAutoBot\BedrockMvcApp\bin\Debug\net8.0\AWSSDK.BedrockAgentRuntime.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\appsettings.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\Data\Json\API Document.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\Data\Json\bind cs.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\Data\Json\cancellation.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\Data\Json\cs quote bind invoice.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\Data\Json\endorsement.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\Data\Json\new business cs.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\Data\Json\new business.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\Data\Json\submission cs.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\BedrockMvcApp.staticwebassets.runtime.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\BedrockMvcApp.exe
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\BedrockMvcApp.deps.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\BedrockMvcApp.runtimeconfig.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\BedrockMvcApp.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\BedrockMvcApp.pdb
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\AWSSDK.BedrockAgentRuntime.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\AWSSDK.BedrockRuntime.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\AWSSDK.Core.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\AWSSDK.SecurityToken.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\DocumentFormat.OpenXml.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\DocumentFormat.OpenXml.Framework.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\Newtonsoft.Json.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\System.IO.Packaging.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\UglyToad.PdfPig.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\UglyToad.PdfPig.Core.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\UglyToad.PdfPig.Fonts.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\UglyToad.PdfPig.Tokenization.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\bin\Debug\net8.0\UglyToad.PdfPig.Tokens.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\BedrockMvcApp.csproj.AssemblyReference.cache
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\BedrockMvcApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\BedrockMvcApp.AssemblyInfoInputs.cache
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\BedrockMvcApp.AssemblyInfo.cs
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\BedrockMvcApp.csproj.CoreCompileInputs.cache
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\BedrockMvcApp.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\BedrockMvcApp.RazorAssemblyInfo.cache
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\BedrockMvcApp.RazorAssemblyInfo.cs
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\BedrockMvcApp.sourcelink.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\staticwebassets\msbuild.BedrockMvcApp.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\staticwebassets\msbuild.build.BedrockMvcApp.props
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.BedrockMvcApp.props
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.BedrockMvcApp.props
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\staticwebassets.pack.json
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\scopedcss\bundle\BedrockMvcApp.styles.css
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\scopedcss\projectbundle\BedrockMvcApp.bundle.scp.css
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\BedrockM.E6E2C433.Up2Date
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\BedrockMvcApp.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\refint\BedrockMvcApp.dll
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\BedrockMvcApp.pdb
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\BedrockMvcApp.genruntimeconfig.cache
+C:\Users\dk.sarikhada\Documents\GitHub\TheAutoBots\obj\Debug\net8.0\ref\BedrockMvcApp.dll

@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\dk.sarikhada\\Documents\\GitHub\\TheAutoBots\\BedrockMvcApp.csproj": {}
+    "D:\\Hackthone\\GitProject\\TheAutoBots\\BedrockMvcApp.csproj": {}
   },
   "projects": {
-    "C:\\Users\\dk.sarikhada\\Documents\\GitHub\\TheAutoBots\\BedrockMvcApp.csproj": {
+    "D:\\Hackthone\\GitProject\\TheAutoBots\\BedrockMvcApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\dk.sarikhada\\Documents\\GitHub\\TheAutoBots\\BedrockMvcApp.csproj",
+        "projectUniqueName": "D:\\Hackthone\\GitProject\\TheAutoBots\\BedrockMvcApp.csproj",
         "projectName": "BedrockMvcApp",
-        "projectPath": "C:\\Users\\dk.sarikhada\\Documents\\GitHub\\TheAutoBots\\BedrockMvcApp.csproj",
-        "packagesPath": "C:\\Users\\dk.sarikhada\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\dk.sarikhada\\Documents\\GitHub\\TheAutoBots\\obj\\",
+        "projectPath": "D:\\Hackthone\\GitProject\\TheAutoBots\\BedrockMvcApp.csproj",
+        "packagesPath": "C:\\Users\\bb.prajapati\\.nuget\\packages\\",
+        "outputPath": "D:\\Hackthone\\GitProject\\TheAutoBots\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\dk.sarikhada\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\bb.prajapati\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -87,7 +87,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

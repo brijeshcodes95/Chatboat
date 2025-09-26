@@ -5,7 +5,7 @@ using Amazon.BedrockRuntime;
 using Amazon.BedrockRuntime.Model;
 using BedrockMvcApp.Common;
 using Newtonsoft.Json;
-
+using BedrockMvcApp.Services;
 public class TheAutoBotService
 {
     private readonly AmazonBedrockRuntimeClient _runtimeClient;
@@ -47,27 +47,32 @@ public class TheAutoBotService
 
     private async Task<string> ExtractTextAsync(string fileName, Stream stream)
     {
-        string ext = Path.GetExtension(fileName).ToLower();
-
-        if (ext == ".pdf")
+        try
         {
-            using var ms = new MemoryStream();
-            await stream.CopyToAsync(ms);
-            return PdfExtractor.ExtractTextFromPdf(ms.ToArray());
+            string ext = Path.GetExtension(fileName).ToLower();
+            if (ext == ".pdf")
+            {
+                using var ms = new MemoryStream();
+                await stream.CopyToAsync(ms);
+                return PdfExtractor.ExtractTextFromPdf(ms.ToArray());
+            }
+            else if (ext == ".txt")
+            {
+                using var reader = new StreamReader(stream);
+                return await reader.ReadToEndAsync();
+            }
+            else if (ext == ".docx")
+            {
+                using var ms = new MemoryStream();
+                await stream.CopyToAsync(ms);
+                return WordExtractor.ExtractTextFromDocx(ms);
+            }
+            return "Unsupported file type.";
         }
-        else if (ext == ".txt")
+        catch (Exception ex)
         {
-            using var reader = new StreamReader(stream);
-            return await reader.ReadToEndAsync();
+            return $"Error extracting file: {ex.Message}";
         }
-        else if (ext == ".docx")
-        {
-            using var ms = new MemoryStream();
-            await stream.CopyToAsync(ms);
-            return WordExtractor.ExtractTextFromDocx(ms);
-        }
-
-        return string.Empty;
     }
 
     // ✅ Text model (Titan)
@@ -102,9 +107,15 @@ public class TheAutoBotService
         var response = await _runtimeClient.InvokeModelAsync(request);
         using var reader = new StreamReader(response.Body);
         var responseBody = await reader.ReadToEndAsync();
-
-        dynamic modelResult = JsonConvert.DeserializeObject(responseBody);
-        return modelResult?.results?[0]?.outputText ?? "No response from Titan.";
+        try
+        {
+            dynamic modelResult = JsonConvert.DeserializeObject(responseBody);
+            return modelResult?.results?[0]?.outputText ?? "No response from Titan.";
+        }
+        catch (Exception ex)
+        {
+            return $"Error parsing Titan response: {ex.Message}";
+        }
     }
 
     // ✅ Vision model (Claude Sonnet)
@@ -147,19 +158,25 @@ public class TheAutoBotService
         var response = await _runtimeClient.InvokeModelAsync(request);
         using var reader = new StreamReader(response.Body);
         var responseBody = await reader.ReadToEndAsync();
-
-        dynamic modelResult = JsonConvert.DeserializeObject(responseBody);
-        return modelResult?.content?[0]?.text ?? "No response from vision model.";
+        try
+        {
+            dynamic modelResult = JsonConvert.DeserializeObject(responseBody);
+            return modelResult?.content?[0]?.text ?? "No response from vision model.";
+        }
+        catch (Exception ex)
+        {
+            return $"Error parsing vision model response: {ex.Message}";
+        }
     }
 
     // ✅ Knowledge Base Query
-    public async Task<string> QueryKnowledgeBaseAsync(string prompt, string modelId)
+    public async Task<string> QueryKnowledgeBaseAsync(string chatHistory, int repeatCount, string modelId)
     {
         string modelArn = $"arn:aws:bedrock:ca-central-1::foundation-model/{modelId}";
 
         var request = new RetrieveAndGenerateRequest
         {
-            Input = new RetrieveAndGenerateInput { Text = prompt },
+            Input = new RetrieveAndGenerateInput { Text = chatHistory },
             RetrieveAndGenerateConfiguration = new RetrieveAndGenerateConfiguration
             {
                 Type = "KNOWLEDGE_BASE",
@@ -183,8 +200,32 @@ public class TheAutoBotService
         bool hasReferences = response.Citations != null &&
                              response.Citations.Any(c => c.RetrievedReferences?.Count > 0);
 
-        return hasReferences
-            ? response.Output?.Text ?? "No answer from KB."
-            : "Please contact administration at support@dyadtech.com";
+        if (hasReferences)
+        {
+            return response.Output?.Text ?? "No answer from KB.";
+        }
+        else if (repeatCount > 3)
+        {
+            // Create support ticket in Redmine only if repeatCount > 3
+            var redmineUrl = "http://tfsserver:81/redmines";
+            var apiKey = "78a07ed968ec0378556957dd75d3d5274f43d4f0";
+            var redmineService = new RedmineSupportService(redmineUrl, apiKey);
+            int projectId = 321; // Static project ID OF ALIS
+            int userId = 796;    // Static UserId of Brijesh
+            string subject = $"Support needed for chatbot query";
+            var ticketResult = await redmineService.CreateSupportTicketAsync(subject, chatHistory, projectId, userId);
+            if (ticketResult.Success)
+            {
+                return $"Sorry unable to answer. A support ticket has been created. Ticket No: {ticketResult.TicketId}";//, Description: {ticketResult.Description}";
+            }
+            else
+            {
+                return "Your question could not be answered, and there was an error creating a support ticket. Please contact administration at support@dyadtech.com.";
+            }
+        }
+        else
+        {
+            return "Your question could not be answered. Please try rephrasing your question or contact support at support@dyadtech.com.";
+        } 
     }
 }

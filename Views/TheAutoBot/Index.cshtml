@@ -256,15 +256,14 @@
     }
 </style>
 
-
 <div class="container">
-    <img src="~/images/Banner1123.jpeg" style="height:50%; width:50%" />
+    <img src="~/images/Banner.jpeg" style="height:50%; width:50%" />
     <!-- Chat toggle button -->
     <button id="chatToggleBtn" title="Chat">💬</button>
 
     <!-- Chat popup container -->
     <div id="chatContainer">
-        <div id="chatHeader">THE AUTOBOTS</div>
+        <div id="chatHeader">Chatbots</div>
 
         <!-- Request Type Selector -->
         @* <div id="requestTypeContainer">
@@ -332,16 +331,24 @@
 
         checkEmptyChat();
 
-        // Toggle chat popup
+        // Toggle chat popup and button state
         $('#chatToggleBtn').click(function () {
             $('#chatContainer').toggleClass('open');
+            $(this).toggleClass('active');
 
+            // Change icon depending on open/close
             if ($('#chatContainer').hasClass('open')) {
+                $(this).html('<i class="fas fa-times"></i>');
                 setTimeout(() => {
                     $('#userInput').focus();
                 }, 400); // focus after animation
+            } else {
+                $(this).html('💬');
             }
         });
+
+        // Set initial icon
+        $('#chatToggleBtn').html('💬');
 
         // Handle request type selection
         let selectedRequestType = 'jsonApi'; // default
@@ -358,9 +365,16 @@
 
             let msgDiv = $('<div>').addClass('message').addClass(sender === 'user' ? 'user' : 'bot');
 
-            let label = sender === 'user' ? 'You' : 'AutoBot';
-            let labelSpan = $('<span>').addClass('message-label').text(label + ':');
-            msgDiv.append(labelSpan);
+            // Add avatar
+            let avatar = $('<span>').addClass('chat-avatar').css({ 'margin-right': '8px' });
+            if (sender === 'user') {
+                avatar.html('<i class="fas fa-user-circle fa-lg" style="color:#ffffff;"></i>');
+            } else {
+                avatar.html('<i class="fas fa-robot fa-lg" style="color:#71C450;"></i>');
+            }
+            msgDiv.append(avatar);
+
+            // Remove sender name label, only show icon and message
 
             let contentSpan = $('<span>');
             msgDiv.append(contentSpan);

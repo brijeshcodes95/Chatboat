@@ -11,6 +11,15 @@ builder.Services.AddSingleton<AmazonBedrockAgentRuntimeClient>();
 // Register service
 builder.Services.AddTransient<TheAutoBotService>();
 
+// Add session services
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
 // Add MVC
 builder.Services.AddControllersWithViews();
 
@@ -25,6 +34,10 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+
+// Enable session middleware
+app.UseSession();
+
 app.UseAuthorization();
 
 app.MapControllerRoute(

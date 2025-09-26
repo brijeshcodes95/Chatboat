@@ -213,14 +213,6 @@ D:\Hackthone\GitProject\TheAutoBots\obj\Debug\net8.0\BedrockMvcApp.genruntimecon
 D:\Hackthone\GitProject\TheAutoBots\obj\Debug\net8.0\ref\BedrockMvcApp.dll
 C:\Users\dk.sarikhada\Documents\GitHub\testAutobots\TheAutoBots\bin\Debug\net8.0\appsettings.Development.json
 C:\Users\dk.sarikhada\Documents\GitHub\testAutobots\TheAutoBots\bin\Debug\net8.0\appsettings.json
-C:\Users\dk.sarikhada\Documents\GitHub\testAutobots\TheAutoBots\bin\Debug\net8.0\Data\Json\API Document.json
-C:\Users\dk.sarikhada\Documents\GitHub\testAutobots\TheAutoBots\bin\Debug\net8.0\Data\Json\bind cs.json
-C:\Users\dk.sarikhada\Documents\GitHub\testAutobots\TheAutoBots\bin\Debug\net8.0\Data\Json\cancellation.json
-C:\Users\dk.sarikhada\Documents\GitHub\testAutobots\TheAutoBots\bin\Debug\net8.0\Data\Json\cs quote bind invoice.json
-C:\Users\dk.sarikhada\Documents\GitHub\testAutobots\TheAutoBots\bin\Debug\net8.0\Data\Json\endorsement.json
-C:\Users\dk.sarikhada\Documents\GitHub\testAutobots\TheAutoBots\bin\Debug\net8.0\Data\Json\new business cs.json
-C:\Users\dk.sarikhada\Documents\GitHub\testAutobots\TheAutoBots\bin\Debug\net8.0\Data\Json\new business.json
-C:\Users\dk.sarikhada\Documents\GitHub\testAutobots\TheAutoBots\bin\Debug\net8.0\Data\Json\submission cs.json
 C:\Users\dk.sarikhada\Documents\GitHub\testAutobots\TheAutoBots\bin\Debug\net8.0\BedrockMvcApp.staticwebassets.runtime.json
 C:\Users\dk.sarikhada\Documents\GitHub\testAutobots\TheAutoBots\bin\Debug\net8.0\BedrockMvcApp.exe
 C:\Users\dk.sarikhada\Documents\GitHub\testAutobots\TheAutoBots\bin\Debug\net8.0\BedrockMvcApp.deps.json

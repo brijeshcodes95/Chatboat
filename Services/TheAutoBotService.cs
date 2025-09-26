@@ -262,12 +262,8 @@ public class TheAutoBotService
             if (payload is Amazon.BedrockAgentRuntime.Model.PayloadPart part && part.Bytes != null)
             {
                 string chunk = Encoding.UTF8.GetString(part.Bytes.ToArray());
-
-                // 🔹 Just append the raw text
                 if (!string.IsNullOrWhiteSpace(chunk))
-                {
                     sb.Append(chunk);
-                }
             }
         }
 

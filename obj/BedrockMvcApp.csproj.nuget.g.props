@@ -5,17 +5,17 @@
     <RestoreTool Condition=" '$(RestoreTool)' == '' ">NuGet</RestoreTool>
     <ProjectAssetsFile Condition=" '$(ProjectAssetsFile)' == '' ">$(MSBuildThisFileDirectory)project.assets.json</ProjectAssetsFile>
     <NuGetPackageRoot Condition=" '$(NuGetPackageRoot)' == '' ">$(UserProfile)\.nuget\packages\</NuGetPackageRoot>
-    <NuGetPackageFolders Condition=" '$(NuGetPackageFolders)' == '' ">C:\Users\r.bhuva\.nuget\packages\</NuGetPackageFolders>
+    <NuGetPackageFolders Condition=" '$(NuGetPackageFolders)' == '' ">C:\Users\bb.prajapati\.nuget\packages\</NuGetPackageFolders>
     <NuGetProjectStyle Condition=" '$(NuGetProjectStyle)' == '' ">PackageReference</NuGetProjectStyle>
     <NuGetToolVersion Condition=" '$(NuGetToolVersion)' == '' ">6.10.0</NuGetToolVersion>
   </PropertyGroup>
   <ItemGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
-    <SourceRoot Include="C:\Users\r.bhuva\.nuget\packages\" />
+    <SourceRoot Include="C:\Users\bb.prajapati\.nuget\packages\" />
   </ItemGroup>
   <PropertyGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
-    <PkgAWSSDK_Core Condition=" '$(PkgAWSSDK_Core)' == '' ">C:\Users\r.bhuva\.nuget\packages\awssdk.core\4.0.0.28</PkgAWSSDK_Core>
-    <PkgAWSSDK_SecurityToken Condition=" '$(PkgAWSSDK_SecurityToken)' == '' ">C:\Users\r.bhuva\.nuget\packages\awssdk.securitytoken\4.0.2.1</PkgAWSSDK_SecurityToken>
-    <PkgAWSSDK_BedrockRuntime Condition=" '$(PkgAWSSDK_BedrockRuntime)' == '' ">C:\Users\r.bhuva\.nuget\packages\awssdk.bedrockruntime\4.0.6</PkgAWSSDK_BedrockRuntime>
-    <PkgAWSSDK_BedrockAgentRuntime Condition=" '$(PkgAWSSDK_BedrockAgentRuntime)' == '' ">C:\Users\r.bhuva\.nuget\packages\awssdk.bedrockagentruntime\4.0.5.2</PkgAWSSDK_BedrockAgentRuntime>
+    <PkgAWSSDK_Core Condition=" '$(PkgAWSSDK_Core)' == '' ">C:\Users\bb.prajapati\.nuget\packages\awssdk.core\4.0.0.28</PkgAWSSDK_Core>
+    <PkgAWSSDK_SecurityToken Condition=" '$(PkgAWSSDK_SecurityToken)' == '' ">C:\Users\bb.prajapati\.nuget\packages\awssdk.securitytoken\4.0.2.1</PkgAWSSDK_SecurityToken>
+    <PkgAWSSDK_BedrockRuntime Condition=" '$(PkgAWSSDK_BedrockRuntime)' == '' ">C:\Users\bb.prajapati\.nuget\packages\awssdk.bedrockruntime\4.0.6</PkgAWSSDK_BedrockRuntime>
+    <PkgAWSSDK_BedrockAgentRuntime Condition=" '$(PkgAWSSDK_BedrockAgentRuntime)' == '' ">C:\Users\bb.prajapati\.nuget\packages\awssdk.bedrockagentruntime\4.0.5.2</PkgAWSSDK_BedrockAgentRuntime>
   </PropertyGroup>
 </Project>

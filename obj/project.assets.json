@@ -593,19 +593,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\r.bhuva\\.nuget\\packages\\": {}
+    "C:\\Users\\bb.prajapati\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\FINAL\\TheAutoBots\\BedrockMvcApp.csproj",
+      "projectUniqueName": "D:\\GitProjects\\TheAutoBots\\BedrockMvcApp.csproj",
       "projectName": "BedrockMvcApp",
-      "projectPath": "D:\\FINAL\\TheAutoBots\\BedrockMvcApp.csproj",
-      "packagesPath": "C:\\Users\\r.bhuva\\.nuget\\packages\\",
-      "outputPath": "D:\\FINAL\\TheAutoBots\\obj\\",
+      "projectPath": "D:\\GitProjects\\TheAutoBots\\BedrockMvcApp.csproj",
+      "packagesPath": "C:\\Users\\bb.prajapati\\.nuget\\packages\\",
+      "outputPath": "D:\\GitProjects\\TheAutoBots\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\r.bhuva\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\bb.prajapati\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"

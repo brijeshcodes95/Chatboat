@@ -26,7 +26,7 @@ public class TheAutoBotService
     {
         string extension = Path.GetExtension(fileName).ToLower();
 
-        if (extension == ".pdf" || extension == ".txt" || extension == ".docx")
+        if (extension == ".pdf" || extension == ".txt" || extension == ".docx" || extension == ".json")
         {
             // 🔹 Extract text then call Titan
             string text = await ExtractTextAsync(fileName, fileStream);

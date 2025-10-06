@@ -64,7 +64,7 @@ namespace BedrockMvcApp.Controllers
 
                     // Append current user message to chat history
                     chatHistory += $"User: {message}\n";
-                    response = await _theAutoBotService.QueryKnowledgeBaseAsync(chatHistory, repeatCount, "anthropic.claude-3-sonnet-20240229-v1:0");
+                    response = await _theAutoBotService.QueryKnowledgeBaseAsync(message, chatHistory, repeatCount, "anthropic.claude-3-sonnet-20240229-v1:0");
                     // Append bot response to chat history
                     chatHistory += $"Bot: {response}\n";
                     // Save updated chat history to session

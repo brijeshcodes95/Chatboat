@@ -184,13 +184,13 @@ public class TheAutoBotService
     }
 
     // ✅ Knowledge Base Query
-    public async Task<string> QueryKnowledgeBaseAsync(string chatHistory, int repeatCount, string modelId)
+    public async Task<string> QueryKnowledgeBaseAsync(string message, string chatHistory, int repeatCount, string modelId)
     {
         string modelArn = $"arn:aws:bedrock:ca-central-1::foundation-model/{modelId}";
 
         var request = new RetrieveAndGenerateRequest
         {
-            Input = new RetrieveAndGenerateInput { Text = chatHistory },
+            Input = new RetrieveAndGenerateInput { Text = message },
             RetrieveAndGenerateConfiguration = new RetrieveAndGenerateConfiguration
             {
                 Type = "KNOWLEDGE_BASE",
